@@ -5,7 +5,7 @@ This project provides a statistical analysis of the bitfield used to represent t
 
 ## Problem Context
 
-The UTXO set can be represented as a bitfield over all transaction outputs (TXOs), where each bit indicates whether a TXO is spent (0) or unspent (1). Efficiently compressing this bitfield is important for reducing the size of the hints file, which is used in SwiftSync to speed up initial block download (IBD) and may be integrated into Bitcoin Core in the future.
+The UTXO set can be represented as a bitfield over all transaction outputs (TXOs), where each bit indicates whether a TXO is spent (0) or unspent (1). Efficiently compressing this bitfield is important for reducing the size of the hints file, which is used in [SwiftSync](https://github.com/bitcoin/bitcoin/pull/34004) to speed up initial block download (IBD) and may be integrated into Bitcoin Core in the future.
 
 Note that this repository does not implement compression algorithms; it is a statistical study to inform future development. For more details on the problem, see the [original research post](https://gist.github.com/RubenSomsen/cdcfaee6bced7668130e7a044787a86e?permalink_comment_id=5956532).
 
@@ -13,7 +13,7 @@ Note that this repository does not implement compression algorithms; it is a sta
 
 When you run the analysis, the program displays a graph of the run-length distribution on the screen and also saves it locally as `run_distribution.pkl` for further inspection.
 
-Additionally, the program outputs statistics similar to the following example, which was generated using the `main.hints` file based on Bitcoin mainnet at block 916,874 (file size: 447 MB):
+Additionally, the program outputs statistics similar to the following example, which was generated using the [main.hints file](https://drive.google.com/file/d/1u75brmTrL_eQS5cwTVvNXyhG5NEGUAw1/view?usp=sharing) based on Bitcoin mainnet at block 916,874 (file size: 447 MB):
 
 ```
 runs >= 9 (RLE candidates): 53,510,451x
