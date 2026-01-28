@@ -1,6 +1,7 @@
 import logging
 import matplotlib.pyplot as plt
 import pickle
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -310,7 +311,9 @@ def plot_run_distribution(runs_0, runs_1, save_path=None):
 # Main
 # =========================
 if __name__ == "__main__":
-    runs_0, runs_1, packing_blocks = analyze_hintfile("main.hints", threshold=9)
+    # Get hintfile name from command-line argument, default to 'main.hints'
+    hintfile = sys.argv[1] if len(sys.argv) > 1 else "main.hints"
+    runs_0, runs_1, packing_blocks = analyze_hintfile(hintfile, threshold=9)
 
     print_run_stats(runs_0, runs_1, threshold=9)
     print_bit_packing_stats(packing_blocks)
