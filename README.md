@@ -19,6 +19,8 @@ Additionally, the program outputs statistics similar to the following example, w
 runs >= 9 (RLE candidates): 53,510,451x
 bit packing with less than 64 bits happens: 52,540,220x
 bit packing with more than 64 bits happens: 587,583x
+total spent (0): 3,293,272,927
+total unspent (1): 167,110,763
 ```
 Graph output:
 

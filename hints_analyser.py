@@ -222,6 +222,16 @@ def analyze_hintfile(path: str, threshold=9):
 # =========================
 # Reports
 # =========================
+def print_total_bits(runs, label):
+    """
+    Print the total number of bits (spent or unspent) from the run histogram.
+    Args:
+        runs: Histogram of run lengths for bits (0 or 1)
+        label: String label to describe the bit type (e.g., "spent (0)", "unspent (1)")
+    """
+    total = sum(run_len * count for run_len, count in runs.items())
+    print(f"total {label}: {fmt(total)}")
+
 def print_run_stats(runs_0, runs_1, threshold):
     """
     Print statistics about runs that are candidates for RLE compression.
@@ -317,5 +327,7 @@ if __name__ == "__main__":
 
     print_run_stats(runs_0, runs_1, threshold=9)
     print_bit_packing_stats(packing_blocks)
+    print_total_bits(runs_0, "spent (0)")
+    print_total_bits(runs_1, "unspent (1)")
 
     plot_run_distribution(runs_0, runs_1, save_path="run_distribution.pkl")
